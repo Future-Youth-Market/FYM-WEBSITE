@@ -31,6 +31,24 @@ Connect the existing GitHub repository `Future-Youth-Market/FYM-WEBSITE` to a **
 
 Set the optional build-time variable `SCHOLARSHIP_FINDER_URL` on the **main FYM website** in Netlify once the separately deployed Finder has an approved public HTTPS URL. Rebuild the main site to activate **Explore Scholarship Finder** on the Projects card and the existing project detail page. With the variable unset or blank, both pages show **Scholarship Finder coming soon**. Invalid destinations fail the build. The separate **Apply to Join Project** links still open the recruitment form.
 
+The live Finder has now been approved and deployed. `netlify.toml` configures
+`SCHOLARSHIP_FINDER_URL = "https://fym-scholarshipfinder.netlify.app/"` for the
+main site's Netlify build. Remove any stale site-level override that points to
+an old destination. This activates the existing button on `/projects/` and
+`/projects/scholarship-opportunity-finder/`, opening the separate application in
+a new tab. It does not import Finder code/data or replace the FYM site.
+
+For a local production-equivalent preview in PowerShell:
+
+```powershell
+$env:SCHOLARSHIP_FINDER_URL = 'https://fym-scholarshipfinder.netlify.app/'
+npm run dev
+```
+
+This repository's standalone Netlify build does not update an older Wix site.
+Verify the main website's actual hosting arrangement before claiming a live
+integration or changing any production domain/DNS.
+
 For an approved launch, verify the destination independently and check both FYM links in a preview build before releasing the integration. A return link from the Finder to FYM is a separate follow-up for the Finder repository.
 
 Idea submissions currently open the existing FYM Wix Form as an external service; replacing that form later requires an FYM-owned form URL, not a site rebuild.
